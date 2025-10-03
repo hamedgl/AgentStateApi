@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "CRnIFA57i0Tx9jsDyufX6dBVHRyDI5XAqLBx7STtgJ4=",
+  "Source": "AgentStateApi",
+  "BasePath": "_content/AgentStateApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
