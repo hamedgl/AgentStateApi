@@ -34,9 +34,9 @@ AgentStateApi/
 ├── Exceptions/         # Custom exceptions (LateEventException)
 ├── Program.cs          # Application entry point, DI setup, routing
 ├── appsettings.json    # Configuration (DB connection string, logging)
-├── AgentStateApi.csproj
+├── AgentStateApi.csproj # project configuration file and manages dependencies
 ├── Dockerfile          # Docker build configuration for the API
-└── docker-compose.yml  # Compose file for API, Postgres, and Adminer
+└── compose.yml  # Compose file for API, Postgres, and Adminer
 ```
 
 ###  Key Components
