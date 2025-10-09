@@ -44,6 +44,20 @@ services:
     networks:
       - db_network
 
+  agentstateapi:
+    build: ./
+    container_name: agent_state_api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:5000"
+    networks:
+      - db_network    
+
 volumes:
   postgres_data:
   pgadmin_data:
