@@ -55,6 +55,8 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
     ports:
       - "5000:5000"
+    command: ["./entrypoint.sh"]
+
     networks:
       - db_network    
 

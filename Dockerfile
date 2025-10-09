@@ -1,24 +1,20 @@
-# Use the official .NET SDK image for building
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /src
+FROM mcr.microsoft.com/dotnet/sdk:8.0
+WORKDIR /app
 
-# Copy csproj and restore as distinct layers
 COPY *.csproj ./
 RUN dotnet restore
 
-# Copy the rest of the source code and build
-COPY . .
-RUN dotnet publish -c Release -o /app
+COPY . ./
+RUN dotnet publish -c Release -o out
 
-# Runtime image
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
-WORKDIR /app
-COPY --from=build /app ./
+# Copy entrypoint
+COPY entrypoint.sh .
+RUN chmod +x entrypoint.sh
 
-# Expose port
+# Add dotnet tools to PATH
+ENV PATH="$PATH:/root/.dotnet/tools"
+
 EXPOSE 5000
-
-# Environment variable for ASP.NET
 ENV ASPNETCORE_URLS=http://+:5000
 
-ENTRYPOINT ["dotnet", "AgentStateApi.dll"]
+ENTRYPOINT ["./entrypoint.sh"]
